@@ -3,40 +3,39 @@ import os
 from collections import defaultdict
 
 def load_data():
-    courses = defaultdict(lambda: {
-        "CourseCode": "",
-        "Name": "",
-        "Type": "",
-        "Credit": "",
-        "Semester": "",
-        "Lecturer": []
-    })
+    courses = {}
+    lecturer_workload = defaultdict(int)
 
     file_path = os.path.join(os.path.dirname(__file__), "cpre_subject.csv")
 
-    with open(file_path) as file:
-        reader = csv.DictReader(file, delimiter='\t')
+    with open(file_path, encoding="utf-8") as file:
+        reader = csv.DictReader(file, delimiter="\t")
 
         for row in reader:
             code = row["CourseCode"]
             lecturer = row["Lecturer"]
+            credit = int(row["Credit"].partition("(")[0])
 
-            course = courses[code]
+            if code not in courses:
+                courses[code] = {
+                    "CourseCode": code,
+                    "Name": row["Name"],
+                    "Type": row["Type"],
+                    "Credit": row["Credit"],
+                    "Semester": row["Semester"],
+                    "Lecturer": []
+                }
 
-            course["CourseCode"] = code
-            course["Name"] = row["Name"]
-            course["Type"] = row["Type"]
-            course["Credit"] = row["Credit"]
-            course["Semester"] = row["Semester"]
-            course["Lecturer"].append(lecturer)
+            courses[code]["Lecturer"].append(lecturer)
 
+            lecturer_workload[lecturer] += credit
 
-    return dict(courses)
+    return courses, lecturer_workload
 
 
 if __name__ == "__main__":
     data = load_data()
-    for code, course in data.items():
+    for code, course in data[0].items():
         print(f"Course Code: {code}")
         print(f"Name: {course['Name']}")
         print(f"Type: {course['Type']}")
