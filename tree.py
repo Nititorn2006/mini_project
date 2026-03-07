@@ -4,18 +4,18 @@ class Tree:
     def __init__(self, size):
         self.tree = [None] * size
 
-    def set_root(self, key):
-        self.tree[0] = key
+    def set_root(self, course_code):
+        self.tree[0] = course_code
     
-    def set_left(self, key, parent_index):
+    def set_left(self, course_code, parent_index):
         left_index = 2 * (parent_index + 1)
-        self.tree[left_index] = key
+        self.tree[left_index] = course_code
 
         return left_index
     
-    def right_index(self, key, parent_index):
+    def right_index(self, course_code, parent_index):
         right_index = 2 * (parent_index + 2)
-        self.tree[right_index] = key
+        self.tree[right_index] = course_code
 
         return right_index
     
@@ -43,59 +43,44 @@ class Tree:
         return str(self.tree)
     
 class Node:
-    def __init__(self, key, value):
-        self.key = key
+    def __init__(self, course_code, value):
+        self.course_code = course_code
         self.value = value
         self.left = None
         self.right = None
 
-def insert(root, key, value):
-    if root is None:
-        return Node(key, value)
+def insert(data, course_code, value):
+    if data is None:
+        return Node(course_code, value)
         
-    if key < root.key:
-        root.left = insert(root.left, key, value)
+    if course_code < data.course_code:
+        data.left = insert(data.left, course_code, value)
     else:
-        root.right = insert(root.right, key, value)
+        data.right = insert(data.right, course_code, value)
 
-    return root
+    node = search(data, course_code)
 
-def search(root, key):
-    if root is None:
+    if node:
+        if row[5] not in node.value["lecturer"]:
+            node.value["lecturer"].append(row[5])
+    else:
+        data = insert(data, course_code, value)
+
+    return data
+
+def search(data, course_code):
+    if data is None:
         return None
     
-    if key == root.key:
-        return root
+    if course_code == data.course_code:
+        return data
     
-    if key < root.key:
-        return search(root.left, key)
+    if course_code < data.course_code:
+        return search(data.left, course_code)
     
-    return search(root.right, key)
+    return search(data.right, course_code)
     
-def inorder(root):
-    if root is None:
-        return
-    
-    inorder(root.left)
-
-    for d in root.value:
-        print(root.key, d["name"], d["lecturer"])
-
-    inorder(root.right)
-
-def print_semester(root, semester):
-    if root is None:
-        return
-    
-    print_semester(root.left, semester)
-
-    for d in root.value:
-        if d["semester"] == semester:
-            print(root.key, d["name"], d["lecturer"])
-
-    print_semester(root.right, semester)
-    
-root = None
+data = None
 
 import os
 file_path = os.path.join(os.path.dirname(__file__), "cpre_subject.csv")
@@ -105,34 +90,28 @@ with open(file_path, "r") as file:
     next(reader)
 
     for row in reader:
-        key = int(row[0])
+        course_code = int(row[0])
         
         value = {
             "name": row[1],
             "type": row[2],
             "credit": row[3],
             "semester": row[4],
-            "lecturer": row[5]
+            "lecturer": [row[5]]
         }
 
-        node = search(root, key)
+        data = insert(data, course_code, value)
 
-        if node:
-            node.value.append(value)
-        else:
-            root = insert(root, key, [value])
+course_code_input = int(input("\nEnter course code:"))
 
-print("All courses")
-inorder(root)
+node = search(data, course_code_input)
 
-print("\nSearch course 10123301")
-result = search(root, 10123301)
-
-if result:
-    for d in result.value:
-        print(result.key, d["name"], d["lecturer"])
+if node:
+    result = node.value
+    print(f"\nName: {result['name']}")
+    print(f"Type: {result['type']}")
+    print(f"Credits: {result['credit']}")
+    print(f"Semester: {result['semester']}")
+    print(f"Lecturers: {', '.join(result['lecturer'])}\n")
 else:
-    print("Not found")
-
-print("\nSemester 2 courses")
-print_semester(root, "2")
+    print("\nCourse not found.")
