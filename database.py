@@ -1,4 +1,5 @@
 import csv
+import os
 from collections import defaultdict
 
 def load_data():
@@ -11,8 +12,10 @@ def load_data():
         "Lecturer": []
     })
 
-    with open(r'C:\Users\polna\Dev\Mini Project\Cpre Subject.csv', encoding='utf-8-sig') as f:
-        reader = csv.DictReader(f, delimiter='\t')
+    file_path = os.path.join(os.path.dirname(__file__), "cpre_subject.csv")
+
+    with open(file_path) as file:
+        reader = csv.DictReader(file, delimiter='\t')
 
         for row in reader:
             code = row["CourseCode"]
