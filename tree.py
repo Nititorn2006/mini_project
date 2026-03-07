@@ -13,7 +13,7 @@ class Tree:
 
         return left_index
     
-    def right_index(self, course_code, parent_index):
+    def set_right(self, course_code, parent_index):
         right_index = 2 * (parent_index + 2)
         self.tree[right_index] = course_code
 
