@@ -18,8 +18,9 @@ if __name__ == "__main__":
     data = load_data()
 
     start_time = time.time()
+    code = "10123108"
     for _ in range(1000):
-        result = search_data(data[0])
+        result = search_data(data[0], code)
     end_time = time.time()
     elapsed_time = end_time - start_time
     
