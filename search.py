@@ -2,8 +2,7 @@ from database import load_data
 import time
 
 def search_data(data, course_code):
-    if course_code in data:
-        result = data[course_code]
+    result = data.get(course_code)
     if result:
         print(f"Name: {result['Name']}")
         print(f"Credits: {result['Credit']}")
@@ -18,8 +17,9 @@ if __name__ == "__main__":
     data = load_data()
 
     start_time = time.time()
+    course_code = "10123229"
     for _ in range(1000):
-        result = search_data(data[0])
+        result = search_data(data[0], course_code)
     end_time = time.time()
     elapsed_time = end_time - start_time
     
