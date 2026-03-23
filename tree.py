@@ -1,25 +1,25 @@
 import csv
 
 class Tree:
-    def __init__(self, size):
+    def __init__(self, size): # O(1)
         self.tree = [None] * size
 
-    def set_root(self, course_code):
+    def set_root(self, course_code): # O(1)
         self.tree[0] = course_code
     
-    def set_left(self, course_code, parent_index):
+    def set_left(self, course_code, parent_index): # O(1)
         left_index = 2 * (parent_index + 1)
         self.tree[left_index] = course_code
 
         return left_index
     
-    def set_right(self, course_code, parent_index):
+    def set_right(self, course_code, parent_index): # O(1)
         right_index = 2 * (parent_index + 2)
         self.tree[right_index] = course_code
 
         return right_index
     
-    def get_left_index(self, parent_index):
+    def get_left_index(self, parent_index): # O(1)
         left_index = 2 * (parent_index + 1)
         
         if parent_index >= len(self.tree) or self.tree[left_index] is None:
@@ -27,7 +27,7 @@ class Tree:
         
         return self.tree[left_index]
     
-    def get_right_index(self, parent_index):
+    def get_right_index(self, parent_index): # O(1)
         right_index = 2 * (parent_index + 2)
 
         if parent_index >= len(self.tree) or self.tree[right_index] is None:
@@ -35,21 +35,21 @@ class Tree:
         
         return self.tree[right_index]
     
-    def get_parent_index(self, child_index):
+    def get_parent_index(self, child_index): # O(1)
         if child_index == 0: return None
         else: return (child_index - 1) // 2
 
-    def __str__(self):
+    def __str__(self): # O(1)
         return str(self.tree)
     
 class Node:
-    def __init__(self, course_code, value):
+    def __init__(self, course_code, value): # O(1)
         self.course_code = course_code
         self.value = value
         self.left = None
         self.right = None
 
-def insert(data, course_code, value):
+def insert(data, course_code, value): # O(1)
     if data is None:
         return Node(course_code, value)
         
@@ -68,7 +68,7 @@ def insert(data, course_code, value):
 
     return data
 
-def search(data, course_code):
+def search(data, course_code): # O(log n)
     if data is None:
         return None
     

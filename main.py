@@ -7,7 +7,7 @@ while True:
     command = input(">> ")
     if command.startswith("find_course:"):
         search_data(data[0], command.split("find_course:")[1].strip())
-    elif command == "report_load:":
+    elif command == "report_load":
         calculate_workload(data[1])
     elif command == "exit":
         print("Exiting the program.")

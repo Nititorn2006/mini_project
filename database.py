@@ -2,7 +2,7 @@ import csv
 import os
 from collections import defaultdict
 
-def load_data():
+def load_data(): # O(n)
     courses = {}
     lecturer_workload = defaultdict(int)
 

@@ -1,7 +1,7 @@
 from database import load_data
 import time
 
-def search_data(data, course_code):
+def search_data(data, course_code): # O(1)
     result = data.get(course_code)
     if result:
         print(f"Name: {result['Name']}")
