@@ -1,4 +1,5 @@
 import csv
+import time
 
 class Tree:
     def __init__(self, size): # O(1)
@@ -49,22 +50,14 @@ class Node:
         self.left = None
         self.right = None
 
-def insert(data, course_code, value): # O(1)
+def insert(data, course_code, value): # O(n) worst case
     if data is None:
         return Node(course_code, value)
         
     if course_code < data.course_code:
         data.left = insert(data.left, course_code, value)
-    else:
+    elif course_code > data.course_code:
         data.right = insert(data.right, course_code, value)
-
-    node = search(data, course_code)
-
-    if node:
-        if row[5] not in node.value["lecturer"]:
-            node.value["lecturer"].append(row[5])
-    else:
-        data = insert(data, course_code, value)
 
     return data
 
@@ -89,7 +82,10 @@ with open(file_path, "r") as file:
     reader = csv.reader(file, delimiter="\t")
     next(reader)
 
-    for row in reader:
+    rows = list(reader)
+    rows.sort(key=lambda x: int(x[0]))
+
+    for row in rows:
         course_code = int(row[0])
         
         value = {
@@ -102,16 +98,22 @@ with open(file_path, "r") as file:
 
         data = insert(data, course_code, value)
 
-course_code_input = int(input("\nEnter course code:"))
+course_code_input = int(rows[-1][0])
 
-node = search(data, course_code_input)
+start = time.time()
 
-if node:
-    result = node.value
-    print(f"\nName: {result['name']}")
-    print(f"Type: {result['type']}")
-    print(f"Credits: {result['credit']}")
-    print(f"Semester: {result['semester']}")
-    print(f"Lecturers: {', '.join(result['lecturer'])}\n")
-else:
-    print("\nCourse not found.")
+for _ in range(1000):
+    node = search(data, int(course_code_input))
+    if node:
+        result = node.value
+        print(f"\nName: {result['name']}")
+        print(f"Type: {result['type']}")
+        print(f"Credits: {result['credit']}")
+        print(f"Semester: {result['semester']}")
+        print(f"Lecturers: {', '.join(result['lecturer'])}\n")
+    else:
+        print("\nCourse not found.")
+
+end = time.time()
+
+print(f"Tree Search Time: {end - start:.6f}")
